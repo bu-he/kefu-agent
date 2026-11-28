@@ -1,0 +1,53 @@
+# Python 运行产物
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 虚拟环境
+.venv/
+venv/
+
+# 数据库文件（本地数据，由代码重建）
+*.db
+
+# Chroma 向量库（二进制，可由 data/ 语料重新入库生成）
+backend/chroma/
+
+# LangGraph 检查点（挂起中的图状态；重建后未处理的审批会丢失，这是可接受的）
+backend/checkpoints/
+
+# 日志
+backend/logs/
+
+# 知识库原始文档（体积大 / 可能含业务资料，按需自行保留）
+backend/data/*.pdf
+backend/data/*.txt
+backend/data/*.md
+
+# 前端依赖与构建产物（构建由 CI / Dockerfile 负责）
+frontend/node_modules/
+frontend/dist/
+
+# 开发期临时验证脚本与截图（报告里引用的图会单独保存）
+_shots/
+_*.py
+_*.log
+_*.png
+!backend/scripts/*.py
+
+# 前端只用 pnpm（pnpm-lock.yaml 已入库），避免 npm 生成的锁文件混进来
+frontend/package-lock.json
+
+# 环境变量与密钥
+.env
+
+# IDE
+.idea/
+.vscode/
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 对话图片（用户发过的图，属于运行时数据）
+backend/chat_images/

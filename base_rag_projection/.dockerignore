@@ -1,0 +1,25 @@
+# 构建上下文排除项：,node_modules 不进镜像，本地数据也不进
+node_modules
+frontend/node_modules
+frontend/dist
+**/__pycache__
+**/*.pyc
+.venv
+venv
+
+# 本地数据与密钥
+backend/.env
+backend/kefu.db
+backend/*.db
+backend/chroma
+backend/checkpoints
+backend/logs
+backend/data
+
+# 开发脚本与截图
+_shots
+_docs
+*.md
+!README.md
+
+backend/chat_images

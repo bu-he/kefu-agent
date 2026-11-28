@@ -1,0 +1,10 @@
+rag_summarize_path: prompt/rag_summarize.txt
+rag_system_prompt_path : prompt/rag_system.txt
+agent_system_prompt_path : prompt/agent_system.txt
+# ── LangGraph 各节点用到的提示词 ──────────────────────────
+intent_classify_prompt_path: prompt/intent_classify.txt
+answer_generate_prompt_path: prompt/answer_generate.txt
+query_rewrite_prompt_path: prompt/query_rewrite.txt
+answer_check_prompt_path: prompt/answer_check.txt
+# 多轮指代消解（把"它/这个"补成完整问题）
+context_resolve_prompt_path: prompt/context_resolve.txt

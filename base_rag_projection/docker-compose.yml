@@ -1,0 +1,32 @@
+# docker compose up -d --build
+#
+# 说明：
+#   · 只需要这一个服务 —— 前端构建产物已经打进镜像，由 FastAPI 同源托管
+#   · 数据（SQLite / Chroma / LangGraph 检查点）都落在挂载目录里，重建容器不丢
+#   · API Key 从 backend/.env 读，不打进镜像
+#   · DB_FILE 把 SQLite 指到挂载目录：不用 bind mount 单个文件
+#     （Docker 在文件不存在时会创建一个同名目录，是个很常见的坑）
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ai-customer-service:2.0.0
+    container_name: ai-customer-service
+    ports:
+      - "8000:8000"
+    env_file:
+      - backend/.env
+    environment:
+      PYTHONUNBUFFERED: "1"
+      # 业务库放到挂载卷里
+      DB_FILE: /app/backend/data/kefu.db
+    volumes:
+      # 向量库
+      - ./backend/chroma:/app/backend/chroma
+      # LangGraph 检查点（HITL 恢复执行依赖它，丢了就恢复不了挂起的图）
+      - ./backend/checkpoints:/app/backend/checkpoints
+      # 知识库原始文档 + SQLite（前端可上传，所以必须可写）
+      - ./backend/data:/app/backend/data
+    restart: unless-stopped
